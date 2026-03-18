@@ -74,7 +74,7 @@ void *stratum_thread(void *p);
 
 bool is_kawpow = false;
 bool is_firopow = false;
-
+bool is_meowpow = false;
 ////////////////////////////////////////////////////////////////////////////////////////
 
 YAAMP_ALGO g_algos[] =
@@ -82,7 +82,7 @@ YAAMP_ALGO g_algos[] =
 	{"sha256", sha256_double_hash, 1, 0, 0},
 	{"kawpow", sha256_double_hash, 0x100, 0, 0},
 	{"firopow", sha256_double_hash, 1, 0, 0},
-
+        {"meowpow", sha256_double_hash, 0x100, 0, 0},
 	{"", NULL, 0, 0},
 };
 
@@ -174,6 +174,9 @@ int main(int argc, char **argv)
 
 	if (!strcmp(g_current_algo->name,"kawpow")) {
 		is_kawpow = true;
+        } else if (!strcmp(g_current_algo->name,"meowpow")) {
+                is_meowpow = true; // Ativa o modo Meowcoin
+                is_kawpow = true;  // Usa a estrutura base do Kawpow
 	} else if (!strcmp(g_current_algo->name,"firopow")) {
 		is_firopow = true;
 	} else {

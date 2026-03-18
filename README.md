@@ -1,12 +1,17 @@
-## yiimp-kawpow rev.2
+# Yiimp MeowPow Stratum (nstyle)
 
-accepts shares and submits blocks, but is provided as is.
+This is a fully functional, modified stratum for Meowcoin (MeowPow algorithm) on Yiimp pools.
 
-just like any custom yiimp stratum; this code is intended to run kawpow-algorithm coins as per ravencoin's kawpow definition (no variants).
-additionally this code can run firopow-algorithm coins as per firo's firopow definition (as above).
+## Native Modifications:
+- Correct injection of the `MEOWCOINMEOWPOW` padding in `progpow.cpp`.
+- Optimized padding loop adjustments.
+- Clean algorithm, respecting the original mainnet Epoch Length (7500).
 
-stratum maintains a separate pow cache/context per coin, so running multiple kawpow/firopow coins wont cause any issue.
-
-donations welcome via btc (bc1qj8z9ve2sh83ap643rcjrm54t4f5jwzrsj5320c)
-
-find me on discord (barrystyle#3615)
+## How to Compile on a New Machine:
+1. Ensure Yiimp dependencies are installed.
+2. In the root of this folder, run:
+   `make clean`
+   `make -j$(nproc)`
+3. Copy the compiled binary to your pool directory:
+   `cp stratum /home/crypto-data/yiimp/site/stratum/stratum-meowpow`
+4. Use the `config.sample/meowpow.conf` file as a template for your configuration.

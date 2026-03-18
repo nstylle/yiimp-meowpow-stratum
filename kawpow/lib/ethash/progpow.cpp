@@ -14,6 +14,8 @@
 
 #include <array>
 
+extern bool is_meowpow;
+
 namespace kawpow
 {
 namespace
@@ -174,6 +176,13 @@ static const uint32_t ravencoin_kawpow[15] = {
         0x00000057, //W
 };
 
+static const uint32_t meowcoin_meowpow[15] = {
+        0x0000004d, 0x00000045, 0x0000004f, 0x00000057,
+        0x00000043, 0x0000004f, 0x00000049, 0x0000004e,
+        0x0000004d, 0x00000045, 0x0000004f, 0x00000057,
+        0x00000050, 0x0000004f, 0x00000057
+};
+
 using lookup_fn = hash2048 (*)(const epoch_context&, uint32_t);
 
 using mix_array = std::array<std::array<uint32_t, num_regs>, num_lanes>;
@@ -318,7 +327,7 @@ result hash(const epoch_context& context, int block_number, const hash256& heade
 
         // 3rd apply ravencoin input constraints
         for (int i = 10; i < 25; i++)
-            state[i] = ravencoin_kawpow[i-10];
+            state[i] = (is_meowpow ? meowcoin_meowpow : ravencoin_kawpow)[i-10];
 
         keccak_progpow_64(state);
 
@@ -344,7 +353,7 @@ result hash(const epoch_context& context, int block_number, const hash256& heade
 
     // 3rd apply ravencoin input constraints
     for (int i = 16; i < 25; i++)
-        state[i] = ravencoin_kawpow[i - 16];
+        state[i] = (is_meowpow ? meowcoin_meowpow : ravencoin_kawpow)[i - 16];
 
     // Run keccak loop
     keccak_progpow_256(state);
@@ -392,7 +401,7 @@ result hash(const epoch_context_full& context, int block_number, const hash256& 
 
         // 3rd apply ravencoin input constraints
         for (int i = 10; i < 25; i++)
-            state[i] = ravencoin_kawpow[i-10];
+            state[i] = (is_meowpow ? meowcoin_meowpow : ravencoin_kawpow)[i-10];
 
         keccak_progpow_64(state);
 
@@ -419,7 +428,7 @@ result hash(const epoch_context_full& context, int block_number, const hash256& 
 
     // 3rd apply ravencoin input constraints
     for (int i = 16; i < 25; i++)
-        state[i] = ravencoin_kawpow[i - 16];
+        state[i] = (is_meowpow ? meowcoin_meowpow : ravencoin_kawpow)[i - 16];
 
     // Run keccak loop
     keccak_progpow_256(state);
@@ -452,7 +461,7 @@ bool verify(const epoch_context& context, int block_number, const hash256& heade
 
         // 3rd apply ravencoin input constraints
         for (int i = 10; i < 25; i++)
-            state[i] = ravencoin_kawpow[i-10];
+            state[i] = (is_meowpow ? meowcoin_meowpow : ravencoin_kawpow)[i-10];
 
         keccak_progpow_64(state);
 
@@ -477,7 +486,7 @@ bool verify(const epoch_context& context, int block_number, const hash256& heade
 
     // 3rd apply ravencoin input constraints
     for (int i = 16; i < 25; i++)
-        state[i] = ravencoin_kawpow[i - 16];
+        state[i] = (is_meowpow ? meowcoin_meowpow : ravencoin_kawpow)[i - 16];
 
     // Run keccak loop
     keccak_progpow_256(state);
@@ -517,7 +526,7 @@ hash256 hash_no_verify(const int& block_number, const hash256& header_hash,
 
         // 3rd apply ravencoin input constraints
         for (int i = 10; i < 25; i++)
-            state[i] = ravencoin_kawpow[i-10];
+            state[i] = (is_meowpow ? meowcoin_meowpow : ravencoin_kawpow)[i-10];
 
         keccak_progpow_64(state);
 
@@ -539,7 +548,7 @@ hash256 hash_no_verify(const int& block_number, const hash256& header_hash,
 
     // 3rd apply ravencoin input constraints
     for (int i = 16; i < 25; i++)
-        state[i] = ravencoin_kawpow[i - 16];
+        state[i] = (is_meowpow ? meowcoin_meowpow : ravencoin_kawpow)[i - 16];
 
     // Run keccak loop
     keccak_progpow_256(state);
